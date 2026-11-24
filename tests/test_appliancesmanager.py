@@ -50,7 +50,11 @@ async def test_appliances_from_both_backends_are_merged(
     assert saids(appliances_manager.refrigerators) == ["SAIDFRIDGE1", "SAIDFRIDGE2"]
     assert saids(appliances_manager.unsupported_appliances) == ["SAIDUNSUPPORTED1"]
     # Microwaves come from both backends: HTTP API first, then AWS IoT
-    assert saids(appliances_manager.microwaves) == ["SAIDMWO1", MWO_SAID]
+    assert saids(appliances_manager.microwaves) == [
+        "SAIDMWO1",
+        "SAIDMHC76",
+        MWO_SAID,
+    ]
 
 
 async def wait_all_fetched_again(

@@ -125,6 +125,10 @@ class AppliancesManager:
             "ddm_cooking_bi_midi_steam_tourmaline_v1",
             "ddm_cooking_bi_midi_steam_tourmaline_v2",
         ]
+        # Over-the-range microwaves with a hood fan and cooktop light (#243)
+        hood_microwave_models = [
+            "ddm_cooking_mhc76",  # <-- US over-the-range (WMH78019HZ)
+        ]
 
         LOGGER.debug("Adding appliance %s", appliance_data)
         if "airconditioner" in data_model:
@@ -140,10 +144,15 @@ class AppliancesManager:
                 self._backend_selector, self._auth, self._session, appliance_data
             )
         elif "_mwo_" in data_model or any(
-            model in data_model for model in microwave_models
+            model in data_model for model in microwave_models + hood_microwave_models
         ):
+            # Same layout as the ovens but with Mwo_ attributes
             self._microwaves[appliance_data.said] = Microwave(
-                self._backend_selector, self._auth, self._session, appliance_data
+                self._backend_selector,
+                self._auth,
+                self._session,
+                appliance_data,
+                has_hood=any(model in data_model for model in hood_microwave_models),
             )
         elif any(model in data_model for model in oven_models):
             self._ovens[appliance_data.said] = Oven(
